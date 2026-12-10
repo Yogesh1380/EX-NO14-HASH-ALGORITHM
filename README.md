@@ -1,9 +1,12 @@
-# EX-NO14-HASH-ALGORITHM
+# EXP-14 : HASH ALGORITHM
 
-## AIM:
-To implement HASH ALGORITHM
+# Name : Yogesh D
+# Register No : 212224040371
 
-## ALGORITHM:
+# AIM:
+ To implement HASH ALGORITHM
+
+# ALGORITHM:
 
 1. Hash Algorithm is used to convert input data (message) into a fixed-size string, typically a hash value, which uniquely represents the original data.
 
@@ -26,50 +29,47 @@ To implement HASH ALGORITHM
 6. Security: The strength of the hash algorithm lies in its collision resistance, ensuring that it is computationally infeasible to find two different messages that produce the same hash value.
 
 
-## Program:
-```
-#include <stdio.h> 
-#include <string.h> 
-void computeSimpleHash(const char *message, unsigned char *hash) 
-{ 
-unsigned char temp = 0; 
-for (int i = 0; message[i] != '\0'; i++) 
-{ 
-temp = temp ^ message[i]; 
-temp += message[i]; 
-} 
-*hash = temp; 
-} 
-int main() 
-{ 
-char message[256]; 
-unsigned char hash; 
-char receivedHash[3]; 
-printf("Enter the message: "); 
-scanf("%s", message); 
-computeSimpleHash(message, &hash); 
-printf("Computed Hash (in hex): %02x\n", hash); 
-printf("Enter the received hash (in hex): "); 
-scanf("%s", receivedHash); 
-unsigned int receivedHashValue; 
-sscanf(receivedHash, "%02x", &receivedHashValue); 
-if (hash == receivedHashValue) 
-{ 
-printf("Hash verification successful. Message is unchanged.\n"); 
-} 
-else 
-{ 
-printf("Hash verification failed. Message has been altered.\n"); 
-} 
-return 0; 
-} 
+# Program:
+```c
+
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char msg[100];
+    unsigned char hash = 0;
+    unsigned int received;
+
+    printf("Enter message: ");
+    scanf("%99s", msg);
+
+    for (int i = 0; msg[i] != '\0'; i++)
+    {
+        hash ^= msg[i];
+        hash += msg[i];
+    }
+
+    printf("Computed Hash: %02X\n", hash);
+
+    printf("Enter received hash (hex): ");
+    scanf("%x", &received);
+
+    if (hash == received)
+        printf("Hash Verification Successful");
+    else
+        printf("Hash Verification Failed");
+
+    return 0;
+}
 
 
 ```
-## Output:
+# Output:
 
-<img width="740" height="266" alt="image" src="https://github.com/user-attachments/assets/ac7223f9-7a28-455b-94b6-bef8898550ef" />
+<img width="721" height="187" alt="image" src="https://github.com/user-attachments/assets/a0fbb67f-9ead-48e5-8fe7-1f8a71bfb9f0" />
 
 
-## Result:
+# Result:
 The program is executed successfully.
